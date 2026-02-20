@@ -44,7 +44,7 @@ def main():
 
 if __name__ == "__main__":
     # ensure openAI api key is set in environment variables before we run this
-if not os.environ.get("OPENAI_API_KEY"):
-    print("Please set OPENAI_API_KEY env variable.")
-else:
-    main()
+    if not os.environ.get("OPENAI_API_KEY"):
+        print("Please set OPENAI_API_KEY env variable.")
+    else:
+        main()

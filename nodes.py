@@ -1,13 +1,13 @@
-from pyexpat.errors import messages
-
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.prebuilt import ToolNode
 
 from state import GraazState
 from tools import repo_tools
 
 # Initialize the brain
-llm = ChatOpenAI(model="gpt-4o", temperature=0)
+# llm = ChatOpenAI(model="gpt-4o", temperature=0)
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 # we use temperature=0 because security analysis requires strict logic, not creative guessing
 
 # Bind the tools
