@@ -38,9 +38,29 @@ def main():
             if "messages" in state_update and len(state_update["messages"]) > 0:
                 latest_message = state_update["messages"][-1]
 
-                # if the node was a tool, it returns a ToolMessage.
-                # if it was the llm, it returns an AIMessage.
-                print(f"{latest_message.content}")
+                # 1. Did the Brain just ask to use a tool?
+                if node_name == "auditor" and hasattr(latest_message, 'tool_calls') and latest_message.tool_calls:
+                    tool_name = latest_message.tool_calls[0]['name']
+                    print(f"Agent is thinking... (Executing tool: {tool_name})")
+
+                # 2. Did the Hands just finish executing a tool?
+                elif node_name == "tools":
+                    print(f"Agent finished reading data from the repository.")
+
+                # 3. Did the Brain just output the final answer?
+                elif node_name == "auditor" and not getattr(latest_message, 'tool_calls', None):
+                    print("\n" + "=" * 60)
+                    print("Final Vulnerability Report")
+                    print("="*60 + "\n")
+
+                    # FIX: Handle Gemini's list/dictionary output format
+                    if isinstance(latest_message.content, list):
+                        # Extract just the raw text from the first dictionary in the list
+                        print(latest_message.content[0].get('text', ''))
+                    else:
+                        print(latest_message.content)
+
+                    print("\n" + "=" * 60)
 
 if __name__ == "__main__":
     # ensure openAI api key is set in environment variables before we run this
