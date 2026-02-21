@@ -16,4 +16,6 @@ class GraazState(TypedDict):
 
     # agent will compile its final vulnerability report here
     final_report: str
-    
+
+    # this report is tempory
+    draft_report: str
